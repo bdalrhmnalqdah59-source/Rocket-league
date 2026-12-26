@@ -1,0 +1,21 @@
+:root{color-scheme:dark}html,body{margin:0;height:100%;overflow:hidden;background:#101a3a;color:#fff;font:15px system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0}#hud{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font-size:22px;font-weight:800;text-shadow:0 1px 4px #000;direction:ltr}
+#hud b{display:inline-block;min-width:40px;border-radius:8px;background:#2f7bff}#hud b+span+b{background:#ff8a1f}#hud span{display:inline-block;min-width:80px}
+#note{position:fixed;top:25%;left:0;right:0;text-align:center;font-size:34px;font-weight:800;color:#ffd34d;text-shadow:0 2px 8px #000}
+#gauge{position:fixed;bottom:calc(165px + env(safe-area-inset-bottom,0px));right:12px;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:24px;font-weight:800}
+#gauge small{font-size:11px}#top{position:fixed;top:calc(42px + env(safe-area-inset-top,0px));left:8px}
+.pad{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:70px 70px;gap:8px;direction:ltr}#l{left:8px}#r{right:8px}
+button{min-height:38px;border-radius:12px;border:2px solid #fff8;background:#0007;color:#fff;font:700 15px system-ui;touch-action:none}.pad button{height:60px}button.on{background:#ff8a1f}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:safe center;background:#0a123099;overflow:auto;padding:12px 0;z-index:2;text-align:center}#msg[hidden]{display:none}
+label{width:270px;display:flex;justify-content:space-between;align-items:center}select,input{width:170px;font:inherit;border-radius:8px;padding:3px}#msg button{width:200px;background:#2f7bff}
+#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
+#msg{left:auto;width:310px;justify-content:flex-start;background:#0a1230e6;border-left:2px solid #2f7bff}
+#msg>div{display:flex;flex-direction:column;gap:6px;align-items:center}#msg>div[hidden]{display:none}
+#editbar{position:fixed;top:45%;left:0;right:0;text-align:center;z-index:3}#editbar[hidden]{display:none}#binds{display:flex;flex-direction:column;gap:4px}.editing .pad button{border:2px dashed #ffd34d}
+#hud{pointer-events:auto;cursor:pointer}
+#board{position:fixed;left:50%;top:56px;transform:translateX(-50%);width:320px;max-height:75%;overflow:auto;background:#0a1230ee;border:2px solid #2f7bff;border-radius:14px;padding:10px;z-index:3;color:#fff;text-align:center}
+#board[hidden]{display:none}#board div{display:flex;justify-content:space-between;padding:2px 8px}
+#top{top:calc(4px + env(safe-area-inset-top,0px));z-index:1}
+body:has(#msg:not([hidden])) :is(.pad,#top,#gauge,#board){display:none}
+body.swap #msg{left:0;right:auto;border-left:0;border-right:2px solid #2f7bff}
+#msg{overflow-y:auto}
