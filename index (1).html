@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كرة الصواريخ</title>
+<meta name="claude:search" content="لعبة كرة الصواريخ: سيارات تلعب كرة قدم داخل ملعب ثلاثي الأبعاد بأزرار لمس أو لوحة مفاتيح. Rocket ball, a car football game.">
+<link rel="stylesheet" href="style.css"></head><body><div id="app">
+<div id="load" style="position:absolute;inset:0;z-index:9;display:grid;place-content:center;background:#0a1230;color:#fff;font:700 20px system-ui">جاري التحميل…</div>
+<script src="screen.js"></script>
+<div id="hud"></div><div id="board" hidden></div><div id="note"></div><div id="gauge"></div><div id="top"><button id="cam">Ball cam</button> <button id="menu">القائمة</button> <button id="quit">خروج</button></div>
+<div class="pad" id="l"><button data-k="left">يسار</button><button data-k="right">يمين</button><button data-k="drift" style="grid-column:span 2">تفحيط / لف</button></div>
+<div class="pad" id="r"><button data-k="jump">قفز</button><button data-k="boost">صاروخ</button><button data-k="back">ورا / فرامل</button><button data-k="gas">قدّام</button></div>
+<div id="msg"><h2 id="title">كرة الصواريخ</h2><div id="main"><label>اسمك<input id="pname" maxlength="12" placeholder="Player" style="width:140px"></label><button id="go">Play</button><button id="resume" hidden>كمّل</button>
+<button data-tab="garage">المرآب</button><button data-tab="settings">الإعدادات</button></div><div id="playm" hidden><h3>Play</h3><button data-go="online">أونلاين</button><button data-go="aim">AI</button><button data-go="main">رجوع</button></div>
+<div id="online" hidden><h3>أونلاين</h3><div id="entry"><button id="host">إنشاء غرفة</button><label>الكود<input id="code" inputmode="numeric" maxlength="4" style="width:100px"></label><button id="join">دخول بالكود</button></div><p id="netmsg"></p><div id="lobby" hidden><label>المدة<select id="dur"><option value="60">دقيقة</option><option value="180" selected>3 دقائق</option><option value="300">5 دقائق</option></select></label><div id="opts2"></div><button id="start">ابدأ المباراة</button></div><button data-go="playm" id="netback">رجوع</button></div>
+<div id="aim" hidden><h3>ضد الكمبيوتر</h3><div id="opts"><label>الوضع<select id="mode"><option value="1">1 ضد 1</option><option value="2">2 ضد 2</option><option value="3">3 ضد 3</option><option value="train">تدريب</option><option value="ch">تحدي: 3 أهداف بدقيقة</option><option value="cup">بطولة: 3 مباريات</option></select></label>
+<label>الملعب<select id="map"><option value="0">ستاديوم</option><option value="1">نيون</option><option value="2">صحراء</option><option value="3">تحت الماء</option><option value="4">شتاء</option><option value="5">المول</option><option value="6" selected>ملعب الأبطال</option></select></label>
+<label style="display:none">الخصم<select id="lvl"><option value="0">سهل</option><option value="1" selected>متوسط</option><option value="2">مستحيل</option></select></label>
+</div><button data-lvl="0">سهل</button><button data-lvl="1">متوسط</button><button data-lvl="2">مستحيل</button><button data-go="playm">رجوع</button></div><div id="garage" hidden><h3>المرآب</h3><label>السيارة<select id="car"></select></label><label>اللون<input type="color" id="color" value="#2f7bff"></label>
+<label>شكل السيارة<select id="look"><option value="fennec" selected>Fennec</option><option value="dominus">Dominus</option><option value="octane">Octane</option><option value="fennec-white">Fennec أبيض</option><option value="1">سباق</option><option value="sedan-sports">رياضية سيدان</option><option value="hatchback-sports">هاتشباك</option><option value="futuristic-race-car">مستقبلية</option><option value="suv-luxury">دفع رباعي</option><option value="police-car">شرطة</option><option value="taxi">تاكسي</option><option value="0">كلاسيكي</option></select></label>
+<label>العجلات<select id="wheel"><option value="0">عادية</option><option value="1">ذهبية</option><option value="2">ضخمة</option></select></label>
+<label>الجناح<select id="wing"><option value="1">عادي</option><option value="2">مزدوج</option><option value="0">بدون</option></select></label>
+<label>أثر الصاروخ<select id="trail"><option value="16742912">لهب</option><option value="3381759">أزرق</option><option value="12268287">بنفسجي</option><option value="3407718">أخضر</option></select></label>
+<button data-tab="main">رجوع</button></div><div id="settings" hidden><h3>الإعدادات</h3><p style="font-size:11px">3D models: Jako (sketchfab.com/fairlight51), CC BY 4.0, resized<br>Champions Field: Prabhu Ram (sketchfab.com/virtualmakes), Octane: ROCKET LABS (sketchfab.com/vrajesh.gopigari), CC BY 4.0, simplified</p><label>الصوت<input type="range" id="vol" max="1" step=".1" value=".8"></label><label>الموسيقى<input type="range" id="mus" max="1" step=".1" value=".5"></label>
+<label>الرسوميات<select id="gfx"><option value="2">عالية</option><option value="1">خفيفة</option></select></label><label>الحساسية<input type="range" id="sens" min=".6" max="1.5" step=".1" value="1"></label><h3>الكيبورد والماوس</h3><div id="binds"></div><button id="edit">حرّك أزرار اللمس</button><button id="reset">رجّع الأزرار الافتراضية</button><button data-tab="main">رجوع</button></div></div>
+<div id="editbar" hidden>اسحب الأزرار لمكانها <button id="done">تم</button></div>
+</div>
+<script src="firebase-app.js"></script>
+<script src="firebase-database.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="loaders.js"></script>
+<script src="cars.js"></script>
+<script src="props.js"></script>
+<script src="Stadium.js"></script>
+<script src="game.js"></script>
+</body></html>
